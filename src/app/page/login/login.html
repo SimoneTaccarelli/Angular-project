@@ -8,19 +8,29 @@
           <input type="email" formControlName="emailId" class="form-control input-anim" 
                  [class.is-invalid]="emailId?.invalid && emailId?.touched"
                  id="email" placeholder="Inserisci la tua email" required>
-          <div class="invalid-feedback" *ngIf="emailId?.invalid && emailId?.touched">
-            <div *ngIf="emailId?.errors?.['required']">Email è obbligatoria</div>
-            <div *ngIf="emailId?.errors?.['email']">Inserisci un formato email valido</div>
-          </div>
+          @if (emailId?.invalid && emailId?.touched) {
+            <div class="invalid-feedback">
+              @if (emailId?.errors?.['required']) {
+                <div>Email è obbligatoria</div>
+              }
+              @if (emailId?.errors?.['email']) {
+                <div>Inserisci un formato email valido</div>
+              }
+            </div>
+          }
         </div>
         <div class="mb-3">
           <label for="password" class="form-label">Password</label>
           <input type="password" formControlName="password" class="form-control input-anim" 
                  [class.is-invalid]="password?.invalid && password?.touched"
                  id="password" placeholder="Inserisci la tua password" required>
-          <div class="invalid-feedback" *ngIf="password?.invalid && password?.touched">
-            <div *ngIf="password?.errors?.['required']">Password è obbligatoria</div>
-          </div>
+          @if (password?.invalid && password?.touched) {
+            <div class="invalid-feedback">
+              @if (password?.errors?.['required']) {
+                <div>Password è obbligatoria</div>
+              }
+            </div>
+          }
         </div>
         <button type="button" (click)="onLogin()" 
                 [disabled]="loginForm.invalid"

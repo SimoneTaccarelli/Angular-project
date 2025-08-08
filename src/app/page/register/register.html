@@ -11,30 +11,65 @@
             </div>
 
             <div class="card-body bg-transparent p-4">
-                <form id="regForm" novalidate>
+                <form [formGroup]="registerForm" (ngSubmit)="addUser()" id="regForm" novalidate>
 
-                
                     <div class="mb-3">
                         <label for="idInput" class="form-label">ID (numero)</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-hash"></i></span>
-                            <input type="number" class="form-control" id="idInput" name="id" required min="0" value="0"
-                                aria-describedby="idHelp">
+                            <input type="number" class="form-control" 
+                                   [class.is-invalid]="id?.invalid && id?.touched"
+                                   id="idInput" name="id" formControlName="id"
+                                   aria-describedby="idHelp">
                         </div>
+                        @if (id?.invalid && id?.touched) {
+                            <div class="invalid-feedback">
+                                @if (id?.errors?.['required']) {
+                                    <div>ID è obbligatorio</div>
+                                }
+                                @if (id?.errors?.['min']) {
+                                    <div>ID deve essere >= 0</div>
+                                }
+                            </div>
+                        }
                         <div id="idHelp" class="form-text">Inserisci un ID numerico (es: 0). Deve essere >= 0.</div>
                     </div>
 
               
                     <div class="form-floating mb-3">
-                        <input type="text" class="form-control" id="username" name="username" placeholder="Nome utente"
-                            required minlength="3">
+                        <input type="text" class="form-control" 
+                               [class.is-invalid]="username?.invalid && username?.touched"
+                               id="username" name="username" formControlName="username" 
+                               placeholder="Nome utente" required minlength="3">
+                        @if (username?.invalid && username?.touched) {
+                            <div class="invalid-feedback">
+                                @if (username?.errors?.['required']) {
+                                    <div>Username è obbligatorio</div>
+                                }
+                                @if (username?.errors?.['minlength']) {
+                                    <div>Username deve avere almeno 3 caratteri</div>
+                                }
+                            </div>
+                        }
                         <label for="username">Username</label>
                     </div>
 
          
                     <div class="form-floating mb-3">
-                        <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com"
-                            required>
+                        <input type="email" class="form-control" 
+                               [class.is-invalid]="emailId?.invalid && emailId?.touched"
+                               id="email" formControlName="emailId" name="email" 
+                               placeholder="name@example.com" required>
+                            @if (emailId?.invalid && emailId?.touched) {
+                                <div class="invalid-feedback">
+                                    @if (emailId?.errors?.['required']) {
+                                        <div>Email è obbligatoria</div>
+                                    }
+                                    @if (emailId?.errors?.['email']) {
+                                        <div>Email non valida</div>
+                                    }
+                                </div>
+                            }
                         <label for="email">Email</label>
                     </div>
 
@@ -42,8 +77,24 @@
                         <label for="password" class="form-label">Password</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
-                            <input type="password" class="form-control" id="password" name="password"
-                                placeholder="Min. 8 caratteri" required minlength="8" aria-describedby="pwdHelp">
+                            <input type="password" formControlName="password" 
+                                   class="form-control" 
+                                   [class.is-invalid]="password?.invalid && password?.touched"
+                                   id="password" name="password"
+                                   placeholder="Min. 8 caratteri" required minlength="8" 
+                                   aria-describedby="pwdHelp">
+                                <div>
+                                    @if (password?.invalid && password?.touched) {
+                                        <div class="invalid-feedback">
+                                            @if (password?.errors?.['required']) {
+                                                <div>Password è obbligatoria</div>
+                                            }
+                                            @if (password?.errors?.['minlength']) {
+                                                <div>Password deve avere almeno 8 caratteri</div>
+                                            }
+                                        </div>
+                                    }
+                                </div>
                             <button class="btn btn-outline-secondary" type="button" id="togglePwd"
                                 title="Mostra/Nascondi password"><i class="bi bi-eye"></i></button>
                         </div>
@@ -63,7 +114,7 @@
                 </form>
 
                 <div class="mt-3 text-center">
-                    <small class="text-muted">Già registrato? <a href="#" class="link-light">Accedi</a></small>
+                    <small class="text-muted">Già registrato? <a routerLink="/login" class="link-light">Accedi</a></small>
                 </div>
             </div>
         </div>
