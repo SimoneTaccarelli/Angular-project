@@ -1,0 +1,44 @@
+.body-login {
+
+      min-height:100vh;
+      background: linear-gradient(135deg,#0f172a 0%, #071047 50%, #051129 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      padding:2rem;
+    
+}
+
+.login-card {
+  width: 350px;
+  border-radius: 12px;
+  background-color: white;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Animazione card */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animazione input focus */
+.input-anim {
+  transition: all 0.3s ease-in-out;
+}
+
+.input-anim:focus {
+  box-shadow: 0 0 8px rgba(102, 126, 234, 0.6);
+  transform: scale(1.02);
+}
+
+/* Bottone con effetto hover */
+.btn-anim {
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-anim:hover {
+  background-color: #5a67d8;
+  transform: translateY(-2px);
+}

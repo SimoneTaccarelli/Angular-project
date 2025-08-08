@@ -1,0 +1,83 @@
+.body-register{
+      min-height:100vh;
+      background: linear-gradient(135deg,#0f172a 0%, #071047 50%, #051129 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      padding:2rem;
+    }
+
+     .card-anim{
+      animation: floatIn .7s cubic-bezier(.2,.9,.3,1) both;
+      backdrop-filter: blur(6px);
+      border-radius:14px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      overflow:hidden;
+    }
+
+    @keyframes floatIn{
+      from{ transform: translateY(18px) scale(.995); opacity:0 }
+      to  { transform: translateY(0) scale(1); opacity:1 }
+    }
+
+    /* Fancy header */
+    .brand{
+      background: linear-gradient(90deg,var(--accent), #7b6cff);
+      color:white;
+      padding:1rem 1.25rem;
+      font-weight:600;
+    }
+
+    /* Input focus underline */
+    .form-control:focus{
+      box-shadow:none;
+      border-color: rgba(91,141,239,0.9);
+    }
+
+    .input-group .bi{
+      font-size:1.05rem;
+      opacity:.75;
+      transition: transform .18s ease, opacity .18s ease;
+    }
+    .form-control:focus + .input-group-text .bi,
+    .input-group-text:focus-within .bi{
+      transform: translateY(-2px);
+      opacity:1;
+    }
+
+    /* Floating label tweak (Bootstrap floating labels already present) */
+    .form-floating>.form-control:placeholder-shown:not(:focus)~label{ transform:none }
+
+    /* Submit button subtle animated gradient */
+    .btn-animated{
+      position:relative;
+      overflow:hidden;
+    }
+    .btn-animated::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      mix-blend-mode: overlay;
+      transition: transform .5s ease;
+      transform: translateX(-100%);
+    }
+    .btn-animated:hover::after{ transform: translateX(0) }
+
+    /* Small helper */
+    .muted-note{ font-size:.9rem; color: #e9eefc }
+
+    /* Password strength bar */
+    .strength{
+      height:8px; border-radius:6px; background: rgba(255,255,255,0.08); overflow:hidden;
+    }
+    .strength > span{ display:block; height:100%; width:0; transition: width .3s ease }
+    .s-weak{ background: #ff6b6b }
+    .s-medium{ background: #ffb86b }
+    .s-good{ background: #9ee37b }
+
+    footer{ font-size:.85rem; color: rgba(255,255,255,0.7) }
+
+    /* Responsive width */
+    .form-wrap{ max-width:440px; width:100% }

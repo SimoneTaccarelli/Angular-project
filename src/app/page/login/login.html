@@ -1,0 +1,35 @@
+<div class="body-login">
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card p-4 shadow-lg login-card">
+      <h3 class="text-center mb-4">Accedi</h3>
+      <form [formGroup]="loginForm">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" formControlName="emailId" class="form-control input-anim" 
+                 [class.is-invalid]="emailId?.invalid && emailId?.touched"
+                 id="email" placeholder="Inserisci la tua email" required>
+          <div class="invalid-feedback" *ngIf="emailId?.invalid && emailId?.touched">
+            <div *ngIf="emailId?.errors?.['required']">Email è obbligatoria</div>
+            <div *ngIf="emailId?.errors?.['email']">Inserisci un formato email valido</div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" formControlName="password" class="form-control input-anim" 
+                 [class.is-invalid]="password?.invalid && password?.touched"
+                 id="password" placeholder="Inserisci la tua password" required>
+          <div class="invalid-feedback" *ngIf="password?.invalid && password?.touched">
+            <div *ngIf="password?.errors?.['required']">Password è obbligatoria</div>
+          </div>
+        </div>
+        <button type="button" (click)="onLogin()" 
+                [disabled]="loginForm.invalid"
+                class="btn btn-primary w-100 btn-anim"
+                [class.disabled]="loginForm.invalid">Login</button>
+        <div class="text-center mt-3">
+          <a routerLink="/register" class="text-decoration-none">Non hai un account? Registrati</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
