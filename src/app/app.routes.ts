@@ -1,8 +1,9 @@
 import { Routes } from '@angular/router';
 import { Login } from './page/login/login';
 import { Layout } from './page/layout/layout';
-import { Dashboard } from './page/dashboard/dashboard';
+
 import { Register } from './page/register/register';
+import { Home } from './page/home/home';
 
 export const routes: Routes = [
     {
@@ -23,8 +24,8 @@ export const routes: Routes = [
         component: Layout,
         children: [
             {
-                path: 'dashboard',
-                component: Dashboard
+                path: 'home',
+                component: Home
             }
         ]
     }

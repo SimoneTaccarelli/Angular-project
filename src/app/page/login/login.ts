@@ -45,7 +45,7 @@ router = inject(Router);
         if(response ) {
          alert('Login successful');
          localStorage.setItem('user', JSON.stringify(response));
-         this.router.navigateByUrl('/app/dashboard');
+         this.router.navigateByUrl('/app/home');
         } else{
           alert(response.message);
         }
